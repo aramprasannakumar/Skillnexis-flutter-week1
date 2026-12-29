@@ -1,63 +1,60 @@
 import 'package:material_ui/material_ui.dart';
 
-void main() => runApp(const ProfileCardApp());
+void main() => runApp(
+  const MaterialApp(debugShowCheckedModeBanner: false, home: InfoScreen()),
+);
 
-class ProfileCardApp extends StatelessWidget {
-  const ProfileCardApp({super.key});
+class InfoScreen extends StatelessWidget {
+  const InfoScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        backgroundColor: Colors.blueGrey[100],
-        appBar: AppBar(title: const Text('Profile Card')),
-        body: Center(
-          child: Container(
-            width: 300,
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: const [
-                BoxShadow(color: Colors.black26, blurRadius: 10),
-              ],
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ClipOval(
-                  child: Image.asset(
-                    'assets/NANI.jpeg',
-                    width: 120,
-                    height: 120,
-                    fit: BoxFit.cover,
-                  ),
+    return Scaffold(
+      backgroundColor: Colors.indigo[50],
+      appBar: AppBar(title: const Text('Personal Info')),
+      body: const SafeArea(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: CircleAvatar(
+                  radius: 60,
+                  backgroundImage: AssetImage('assets/me.jpg'),
                 ),
-                const SizedBox(height: 12),
-                const Text(
-                  'AMARESWARAPU RAMPRASANNAKUMAR',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 12),
+              Text(
+                'AMARESWARAPU RAMPRASANNAKUMAR',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 16),
+              Text('Skills', style: TextStyle(fontSize: 18)),
+              Wrap(
+                spacing: 8,
+                children: [
+                  Chip(label: Text('Dart')),
+                  Chip(label: Text('Flutter')),
+                  Chip(label: Text('Git')),
+                ],
+              ),
+              SizedBox(height: 16),
+              Text('Contact', style: TextStyle(fontSize: 18)),
+              Card(
+                child: ListTile(
+                  leading: Icon(Icons.email),
+                  title: Text('aramprasannakumar@gmail.com'),
                 ),
-                const Text('Mobile App Development (Flutter)'),
-                const Divider(height: 24),
-                const Row(
-                  children: [
-                    Icon(Icons.email),
-                    SizedBox(width: 8),
-                    Text('aramprasannakumar@gmail.com'),
-                  ],
+              ),
+              Card(
+                child: ListTile(
+                  leading: Icon(Icons.phone),
+                  title: Text('+91 0000000000'),
                 ),
-                const SizedBox(height: 8),
-                const Row(
-                  children: [
-                    Icon(Icons.phone),
-                    SizedBox(width: 8),
-                    Text('+91 964086****'),
-                  ],
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
